@@ -191,6 +191,11 @@
     </style>
 
     <style name="DialogThemeAmlod" parent="Theme.Material3.Dark.Dialog.Alert">
+        <item name="buttonBarButtonStyle">@style/Widget.App.Button.Text.Dialog</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.App.Button.Text.Dialog</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.App.Button.Text.Dialog</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.App.Button.Text.Dialog</item>
+        <item name="colorOnSecondary">@color/white</item>
         <item name="android:toolbarStyle">@style/ToolbarStyleAmlod</item>
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>

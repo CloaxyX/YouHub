@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="m3_light_card">#EDF0F7</color>
+    <color name="m3_light_card">#EEF0FA</color>
     <color name="m3_light_on">#191C20</color>
-    <color name="m3_light_sec">#D8E3F8</color>
+    <color name="m3_light_sec">#DEE1FF</color>
     <color name="m3_light_outline">#74777F</color>
     <color name="m3_dark_card">#1D2024</color>
     <color name="m3_dark_on">#E2E2E9</color>

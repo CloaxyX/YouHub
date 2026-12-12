@@ -2,13 +2,13 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <color name="lightWindowBackground">#F9F9FF</color>
-    <color name="lightDivider">#80949494</color>
+    <color name="lightDivider">#1F000000</color>
     <color name="light_patch_addition_color">#CCFFCC</color>
     <color name="light_patch_deletion_color">#FFDDDD</color>
     <color name="light_patch_ref_color">#EEEEEE</color>
     <color name="light_primary">#F9F9FF</color>
     <color name="light_primary_dark">#F9F9FF</color>
-    <color name="light_accent">#3F5F90</color>
+    <color name="light_accent">#3F51B5</color>
     <color name="lightTextColorSecondary">#44474E</color>
     <color name="lightTextColorPrimary">#191C20</color>
     <color name="lightTextColorTertiary">#686868</color>
@@ -167,6 +167,11 @@
 
 
     <style name="DialogThemeLight" parent="Theme.Material3.Light.Dialog.Alert">
+        <item name="buttonBarButtonStyle">@style/Widget.App.Button.Text.Dialog</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.App.Button.Text.Dialog</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.App.Button.Text.Dialog</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.App.Button.Text.Dialog</item>
+        <item name="colorOnSecondary">@color/white</item>
         <item name="android:toolbarStyle">@style/ToolbarStyleLight</item>
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>

@@ -64,6 +64,6 @@
         android:layout_gravity="bottom|end"
         android:layout_margin="@dimen/fab_margin"
         android:src="@drawable/ic_done"
-        android:tint="@color/white"/>
+        android:tint="?attr/colorOnSecondary"/>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

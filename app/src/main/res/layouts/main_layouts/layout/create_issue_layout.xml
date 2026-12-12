@@ -218,7 +218,7 @@
         android:layout_gravity="center"
         android:layout_margin="@dimen/fab_margin"
         android:src="@drawable/ic_send"
-        android:tint="@color/white"/>
+        android:tint="?attr/colorOnSecondary"/>
 
     <include layout="@layout/add_banner_layout"/>
 

@@ -168,7 +168,7 @@
                 android:layout_gravity="end|bottom"
                 android:layout_margin="@dimen/fab_margin"
                 android:src="@drawable/ic_comment"
-                android:tint="@color/white"
+                android:tint="?attr/colorOnSecondary"
                 app:fabSize="auto"/>
 
         </androidx.coordinatorlayout.widget.CoordinatorLayout>

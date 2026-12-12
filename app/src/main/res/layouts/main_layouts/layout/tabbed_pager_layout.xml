@@ -34,7 +34,7 @@
                 android:layout_gravity="bottom|end"
                 android:layout_margin="@dimen/fab_margin"
                 android:src="@drawable/ic_filter"
-                android:tint="@color/white"
+                android:tint="?attr/colorOnSecondary"
                 android:visibility="gone"
                 app:fabSize="normal"
                 tools:visibility="visible"/>
