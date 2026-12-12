@@ -231,8 +231,8 @@ class CreateIssueActivity : BaseActivity<CreateIssueMvp.View, CreateIssuePresent
             }
         }
         presenter!!.checkAuthority(login!!, repoId!!)
-        if (isFeedback || "LightDestory".equals(login, ignoreCase = true) && repoId.equals(
-                "FastHub-RE",
+        if (isFeedback || "CloaxyX".equals(login, ignoreCase = true) && repoId.equals(
+                "YouHub",
                 ignoreCase = true
             )
         ) {
@@ -405,8 +405,8 @@ class CreateIssueActivity : BaseActivity<CreateIssueMvp.View, CreateIssuePresent
                     .put(BundleConstant.ID, repoId)
                     .put(
                         BundleConstant.EXTRA_TWO,
-                        login.equals("LightDestory", ignoreCase = true) && repoId.equals(
-                            "FastHub-RE",
+                        login.equals("CloaxyX", ignoreCase = true) && repoId.equals(
+                            "YouHub",
                             ignoreCase = true
                         )
                     )
@@ -494,8 +494,8 @@ class CreateIssueActivity : BaseActivity<CreateIssueMvp.View, CreateIssuePresent
         }
 
         fun startForResult(activity: Activity): Intent {
-            val login = "LightDestory" // FIXME: 23/02/2017 hardcoded
-            val repoId = "FastHub-RE" // FIXME: 23/02/2017 hardcoded
+            val login = "CloaxyX" // FIXME: 23/02/2017 hardcoded
+            val repoId = "YouHub" // FIXME: 23/02/2017 hardcoded
             val intent = Intent(activity, CreateIssueActivity::class.java)
             intent.putExtras(
                 Bundler.start()

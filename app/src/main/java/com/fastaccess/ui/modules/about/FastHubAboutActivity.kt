@@ -98,7 +98,7 @@ class FastHubAboutActivity : MaterialAboutActivity() {
                 .subText(R.string.app_description)
                 .icon(ContextCompat.getDrawable(context, R.drawable.ic_github))
                 .setOnClickAction {
-                    startActivity(RepoPagerActivity.createIntent(this, "FastHub-RE", "LightDestory"))
+                    startActivity(RepoPagerActivity.createIntent(this, "YouHub", "CloaxyX"))
                 }
                 .build())
             .addItem(MaterialAboutActionItem.Builder()
@@ -173,8 +173,8 @@ class FastHubAboutActivity : MaterialAboutActivity() {
                     startActivity(
                         RepoPagerActivity.createIntent(
                             this,
-                            "FastHub",
-                            "k0shk0sh"
+                            "YouHub",
+                            "CloaxyX"
                         )
                     )
                 }

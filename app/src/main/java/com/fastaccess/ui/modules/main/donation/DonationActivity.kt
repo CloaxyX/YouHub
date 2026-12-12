@@ -45,7 +45,7 @@ class DonationActivity : BaseActivity<BaseMvp.FAView, BasePresenter<BaseMvp.FAVi
                     PrefGetter.setEnterpriseItem()
                     showMessage(getString(R.string.success), "\"Pro\" features unlocked, but don't forget to support development!")
                 }
-                R.id.five -> startActivity(RepoPagerActivity.createIntent(this, "FastHub", "k0shk0sh"))
+                R.id.five -> startActivity(RepoPagerActivity.createIntent(this, "YouHub", "CloaxyX"))
 
             }
         }

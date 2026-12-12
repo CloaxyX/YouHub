@@ -16,7 +16,7 @@ fun loadConfig(): HashMap<String, String> {
     try {
         val inputFile = rootProject.file("app/secrets.properties")
         if (inputFile.exists()) {
-            println("Secrets found!\nLoading FastHub-RE credentials...")
+            println("Secrets found!\nLoading YouHub credentials...")
             inputFile.forEachLine {
                 val data = it.split("=", limit = 2)
                 if (data.size == 2) configs[data[0].trim()] = data[1].trim()
@@ -37,12 +37,12 @@ android {
     compileSdk = 31
     buildToolsVersion = "31.0.0"
     defaultConfig {
-        applicationId = "com.fastaccess.github.revival"
+        applicationId = "com.youhub.app"
         minSdk = 25
         targetSdk = 31
         versionCode = 477
         versionName = "4.7.7"
-        buildConfigField("String", "GITHUB_APP_ID", "\"com.fastaccess.github.revival\"")
+        buildConfigField("String", "GITHUB_APP_ID", "\"com.youhub.app\"")
         buildConfigField("String", "GITHUB_CLIENT_ID", "\"${config["GITHUB_CLIENT_ID"]}\"")
         buildConfigField("String", "GITHUB_SECRET", "\"${config["GITHUB_SECRET"]}\"")
         buildConfigField("String", "IMGUR_CLIENT_ID", "\"${config["IMGUR_CLIENT_ID"]}\"")

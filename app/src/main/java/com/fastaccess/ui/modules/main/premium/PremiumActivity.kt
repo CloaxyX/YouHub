@@ -46,7 +46,7 @@ class PremiumActivity : BaseActivity<PremiumMvp.View, BasePresenter<PremiumMvp.V
         ).setOnThrottleClickListener {
             when (it.id) {
                 R.id.two -> onBuyAll()
-                R.id.five -> startActivity(RepoPagerActivity.createIntent(this, "FastHub", "k0shk0sh"))
+                R.id.five -> startActivity(RepoPagerActivity.createIntent(this, "YouHub", "CloaxyX"))
             }
         }
     }

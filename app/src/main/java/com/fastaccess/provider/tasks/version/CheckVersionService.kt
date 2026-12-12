@@ -14,13 +14,6 @@ import com.fastaccess.provider.rest.RestProvider
  */
 class CheckVersionService : IntentService("CheckVersionService") {
     override fun onHandleIntent(p0: Intent?) {
-        val d = RxHelper.getObservable(RestProvider.getRepoService(false)
-                .getLatestRelease("LightDestory", "FastHub-RE"))
-                .subscribe({ t ->
-                    t?.let {
-                        Toast.makeText(App.getInstance(), if (BuildConfig.VERSION_NAME.contains(it.tagName!!))
-                            R.string.up_to_date else R.string.new_version, Toast.LENGTH_LONG).show()
-                    }
-                }, { throwable -> throwable.printStackTrace() })
+        // update check disabled
     }
 }

@@ -73,7 +73,7 @@ object AppHelper {
         val brand = if (!isEmulator) Build.BRAND else "Android Emulator"
         val model = if (!isEmulator) DeviceNameGetter.instance.deviceName else "Android Emulator"
         val builder = StringBuilder()
-            .append("**FastHub-RE Version: ").append(BuildConfig.VERSION_NAME)
+            .append("**YouHub Version: ").append(BuildConfig.VERSION_NAME)
             .append(if (enterprise) " Enterprise**" else "**").append("  \n")
             .append(if (!isInstalledFromPlaySore(App.getInstance())) "**APK Source: Unknown**  \n" else "")
             .append("**Android Version: ").append(Build.VERSION.RELEASE.toString())
