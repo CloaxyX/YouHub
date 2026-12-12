@@ -29,6 +29,12 @@
     <style name="ThemeBluish" parent="ThemeBluish.Base" />
 
     <style name="ThemeBluish.Base" parent="BaseThemNoActionBar">
+        <item name="colorSurface">@color/m3_dark_card</item>
+        <item name="colorOnSurface">@color/m3_dark_on</item>
+        <item name="colorSurfaceVariant">@color/m3_dark_card</item>
+        <item name="colorSecondaryContainer">@color/m3_dark_sec</item>
+        <item name="colorOutline">@color/m3_dark_outline</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="card_background">@color/themebluish_base_card_background</item>
         <item name="comment_box_style">@style/CommentBoxDarkBluish</item>
         <item name="icon_color">@color/themebluish_base_icon_color</item>
@@ -183,7 +189,7 @@
         </item>
     </style>
 
-    <style name="DialogThemeBluish" parent="Theme.MaterialComponents.Dialog.Alert">
+    <style name="DialogThemeBluish" parent="Theme.Material3.Dark.Dialog.Alert">
         <item name="android:toolbarStyle">@style/ToolbarStyleBluish</item>
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
