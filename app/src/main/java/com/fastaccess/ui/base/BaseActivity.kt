@@ -579,9 +579,7 @@ abstract class BaseActivity<V : FAView, P : BasePresenter<V>> : TiActivity<P, V>
     }
 
     private fun showChangelog() {
-        if (showWhatsNew() && this !is FaqActivity) {
-            ChangelogBottomSheetDialog().show(supportFragmentManager, "ChangelogBottomSheetDialog")
-        }
+        // changelog is no longer shown automatically (still available in About)
     }
 
     private fun showInAppNotifications(): Boolean {

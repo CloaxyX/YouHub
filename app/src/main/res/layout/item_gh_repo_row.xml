@@ -10,8 +10,8 @@
         android:layout_height="wrap_content"
         android:foreground="?attr/selectableItemBackground"
         android:orientation="horizontal"
-        android:paddingTop="24dp"
-        android:paddingBottom="24dp">
+        android:paddingTop="20dp"
+        android:paddingBottom="20dp">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -31,21 +31,21 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="0"
                     android:textColor="#4493F8"
-                    android:textSize="26sp"
+                    android:textSize="22sp"
                     android:textStyle="bold"/>
 
                 <TextView
                     android:id="@+id/ghRepoVisibility"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
+                    android:layout_marginStart="10dp"
                     android:background="@drawable/bg_gh_pill"
-                    android:paddingStart="14dp"
-                    android:paddingTop="6dp"
-                    android:paddingEnd="14dp"
-                    android:paddingBottom="6dp"
+                    android:paddingStart="11dp"
+                    android:paddingTop="5dp"
+                    android:paddingEnd="11dp"
+                    android:paddingBottom="5dp"
                     android:textColor="#C9D1D9"
-                    android:textSize="14sp"
+                    android:textSize="12sp"
                     android:textStyle="bold"/>
             </LinearLayout>
 
@@ -53,24 +53,24 @@
                 android:id="@+id/ghRepoForked"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="7dp"
                 android:textColor="#9198A1"
-                android:textSize="16sp"
+                android:textSize="13sp"
                 android:visibility="gone"/>
 
             <TextView
                 android:id="@+id/ghRepoDesc"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="10dp"
                 android:textColor="#9198A1"
-                android:textSize="17sp"
+                android:textSize="14sp"
                 android:visibility="gone"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="11dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -78,11 +78,11 @@
                     android:id="@+id/ghRepoLang"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="18dp"
+                    android:layout_marginEnd="15dp"
                     android:drawableStart="@drawable/ic_circle_small"
-                    android:drawablePadding="6dp"
+                    android:drawablePadding="5dp"
                     android:textColor="#9198A1"
-                    android:textSize="16sp"
+                    android:textSize="13sp"
                     android:visibility="gone"/>
 
                 <TextView
@@ -90,12 +90,12 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:drawableStart="@drawable/ic_license"
-                    android:drawablePadding="6dp"
+                    android:drawablePadding="5dp"
                     android:drawableTint="#9198A1"
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:textColor="#9198A1"
-                    android:textSize="16sp"
+                    android:textSize="13sp"
                     android:visibility="gone"/>
             </LinearLayout>
 
@@ -103,26 +103,26 @@
                 android:id="@+id/ghRepoUpdated"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="5dp"
                 android:textColor="#9198A1"
-                android:textSize="16sp"/>
+                android:textSize="13sp"/>
         </LinearLayout>
 
         <TextView
             android:id="@+id/ghRepoStar"
             android:layout_width="wrap_content"
-            android:layout_height="44dp"
-            android:layout_marginStart="12dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="10dp"
             android:background="@drawable/bg_gh_button"
             android:drawableStart="@drawable/ic_star"
-            android:drawablePadding="10dp"
+            android:drawablePadding="8dp"
             android:drawableTint="#C9D1D9"
             android:foreground="?attr/selectableItemBackground"
             android:gravity="center_vertical"
-            android:paddingStart="14dp"
-            android:paddingEnd="16dp"
+            android:paddingStart="11dp"
+            android:paddingEnd="13dp"
             android:textColor="#E6EDF3"
-            android:textSize="16sp"
+            android:textSize="13sp"
             android:textStyle="bold"/>
     </LinearLayout>
 

@@ -8,11 +8,11 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="46dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="12dp"
-        android:paddingEnd="8dp">
+        android:paddingStart="10dp"
+        android:paddingEnd="7dp">
 
         <TextView
             android:id="@+id/ghTabOverview"
@@ -20,11 +20,11 @@
             android:layout_height="match_parent"
             android:background="@drawable/bg_gh_tab_selected"
             android:gravity="center"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
             android:text="Overview"
             android:textColor="#E6EDF3"
-            android:textSize="17sp"
+            android:textSize="14sp"
             android:textStyle="bold"/>
 
         <LinearLayout
@@ -33,8 +33,8 @@
             android:layout_height="match_parent"
             android:gravity="center"
             android:orientation="horizontal"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp">
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp">
 
             <TextView
                 android:id="@+id/ghTabReposText"
@@ -42,21 +42,21 @@
                 android:layout_height="wrap_content"
                 android:text="Repositories"
                 android:textColor="#E6EDF3"
-                android:textSize="17sp"/>
+                android:textSize="14sp"/>
 
             <TextView
                 android:id="@+id/ghReposCount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="7dp"
                 android:background="@drawable/bg_gh_count"
-                android:paddingStart="8dp"
+                android:paddingStart="7dp"
                 android:paddingTop="2dp"
-                android:paddingEnd="8dp"
+                android:paddingEnd="7dp"
                 android:paddingBottom="2dp"
                 android:text="0"
                 android:textColor="#E6EDF3"
-                android:textSize="13sp"
+                android:textSize="12sp"
                 android:textStyle="bold"/>
         </LinearLayout>
 
@@ -67,7 +67,7 @@
 
         <View
             android:layout_width="1dp"
-            android:layout_height="28dp"
+            android:layout_height="23dp"
             android:background="#30363D"/>
 
         <TextView
@@ -77,11 +77,11 @@
             android:drawableEnd="@drawable/ic_arrow_drop_down"
             android:drawableTint="#C9D1D9"
             android:gravity="center"
-            android:paddingStart="16dp"
-            android:paddingEnd="8dp"
+            android:paddingStart="13dp"
+            android:paddingEnd="7dp"
             android:text="More"
             android:textColor="#E6EDF3"
-            android:textSize="17sp"/>
+            android:textSize="14sp"/>
     </LinearLayout>
 
     <View
@@ -100,19 +100,19 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="13dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="13dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/ghAvatar"
-                    android:layout_width="92dp"
-                    android:layout_height="92dp"
+                    android:layout_width="75dp"
+                    android:layout_height="75dp"
                     android:padding="2dp"
                     android:scaleType="centerCrop"
                     app:shapeAppearanceOverlay="@style/ShapeGh.Circle"
@@ -123,73 +123,73 @@
                     android:id="@+id/ghName"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
+                    android:layout_marginStart="20dp"
                     android:layout_weight="1"
                     android:fontFamily="sans-serif-light"
                     android:textColor="#C9D1D9"
-                    android:textSize="28sp"/>
+                    android:textSize="24sp"/>
             </LinearLayout>
 
             <TextView
                 android:id="@+id/ghBio"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="13dp"
                 android:textColor="#C9D1D9"
-                android:textSize="16sp"
+                android:textSize="13sp"
                 android:visibility="gone"/>
 
             <LinearLayout
                 android:id="@+id/ghBtnStatus"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="24dp"
+                android:layout_height="46dp"
+                android:layout_marginTop="20dp"
                 android:background="@drawable/bg_gh_input"
                 android:foreground="?attr/selectableItemBackground"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp">
+                android:paddingStart="13dp"
+                android:paddingEnd="13dp">
 
                 <ImageView
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
+                    android:layout_width="21dp"
+                    android:layout_height="21dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_gh_smiley"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
+                    android:layout_marginStart="10dp"
                     android:text="Set status"
                     android:textColor="#8B949E"
-                    android:textSize="16sp"/>
+                    android:textSize="13sp"/>
             </LinearLayout>
 
             <TextView
                 android:id="@+id/ghBtnEdit"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="12dp"
+                android:layout_height="43dp"
+                android:layout_marginTop="10dp"
                 android:background="@drawable/bg_gh_button"
                 android:foreground="?attr/selectableItemBackground"
                 android:gravity="center"
                 android:text="Edit profile"
                 android:textColor="#E6EDF3"
-                android:textSize="17sp"
+                android:textSize="14sp"
                 android:textStyle="bold"/>
 
             <LinearLayout
                 android:id="@+id/ghFollowersRow"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
+                android:layout_marginTop="23dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_people"
                     android:tint="#8B949E"/>
@@ -198,16 +198,16 @@
                     android:id="@+id/ghFollowersText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="5dp"
                     android:textColor="#8B949E"
-                    android:textSize="18sp"/>
+                    android:textSize="15sp"/>
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/ghSectionOverview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="40dp"
+                android:layout_marginTop="33dp"
                 android:orientation="vertical">
 
                 <LinearLayout
@@ -222,7 +222,7 @@
                         android:layout_weight="1"
                         android:text="Popular repositories"
                         android:textColor="#E6EDF3"
-                        android:textSize="24sp"/>
+                        android:textSize="20sp"/>
 
                     <TextView
                         android:id="@+id/ghBtnPins"
@@ -230,14 +230,14 @@
                         android:layout_height="wrap_content"
                         android:text="Customize your pins"
                         android:textColor="#4493F8"
-                        android:textSize="16sp"/>
+                        android:textSize="13sp"/>
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/ghPopularList"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="13dp"
                     android:orientation="vertical"/>
             </LinearLayout>
 
@@ -245,48 +245,48 @@
                 android:id="@+id/ghSectionRepos"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32dp"
+                android:layout_marginTop="26dp"
                 android:orientation="vertical"
                 android:visibility="gone">
 
                 <TextView
                     android:id="@+id/ghBtnNew"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="43dp"
                     android:background="@drawable/bg_gh_green"
                     android:drawableStart="@drawable/ic_repo"
-                    android:drawablePadding="10dp"
+                    android:drawablePadding="8dp"
                     android:drawableTint="#FFFFFF"
                     android:foreground="?attr/selectableItemBackground"
                     android:gravity="center"
-                    android:paddingStart="96dp"
-                    android:paddingEnd="96dp"
+                    android:paddingStart="79dp"
+                    android:paddingEnd="79dp"
                     android:text="New"
                     android:textColor="#FFFFFF"
-                    android:textSize="17sp"
+                    android:textSize="14sp"
                     android:textStyle="bold"/>
 
                 <EditText
                     android:id="@+id/ghSearch"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="24dp"
+                    android:layout_height="43dp"
+                    android:layout_marginTop="20dp"
                     android:background="@drawable/bg_gh_input"
                     android:hint="Find a repository…"
                     android:imeOptions="actionSearch"
                     android:importantForAutofill="no"
                     android:inputType="text"
                     android:maxLines="1"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp"
                     android:textColor="#E6EDF3"
                     android:textColorHint="#8B949E"
-                    android:textSize="17sp"/>
+                    android:textSize="14sp"/>
 
                 <HorizontalScrollView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="13dp"
                     android:scrollbars="none">
 
                     <LinearLayout
@@ -314,7 +314,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="16dp"
                     android:background="#30363D"/>
 
                 <LinearLayout
@@ -328,10 +328,10 @@
                 android:id="@+id/ghStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="20dp"
                 android:gravity="center"
                 android:textColor="#8B949E"
-                android:textSize="16sp"
+                android:textSize="13sp"
                 android:visibility="gone"/>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
