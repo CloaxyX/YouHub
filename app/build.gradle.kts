@@ -14,11 +14,15 @@ fun loadConfig(): HashMap<String, String> {
     configs["IMGUR_CLIENT_ID"] = "5fced7f255e1dc9"
     configs["IMGUR_SECRET"] = "03025033403196a4b68b48f0738e67ef136ad64f"
     try {
-        val inputFile = rootProject.file("${rootProject.projectDir}\\app\\secrets.properties")
-        println("Secrets found!\nLoading FastHub-RE credentials...")
-        inputFile.forEachLine {
-            val data = it.split("=")
-            configs[data[0]] = data[1]
+        val inputFile = rootProject.file("app/secrets.properties")
+        if (inputFile.exists()) {
+            println("Secrets found!\nLoading FastHub-RE credentials...")
+            inputFile.forEachLine {
+                val data = it.split("=", limit = 2)
+                if (data.size == 2) configs[data[0].trim()] = data[1].trim()
+            }
+        } else {
+            println("Secrets not found!\nUsing demo credentials...")
         }
     } catch (e: Exception) {
         println("Secrets not found!\nUsing demo credentials...")
@@ -52,10 +56,10 @@ android {
     }
     signingConfigs {
         getByName("debug") {
-            storeFile = file("${rootProject.projectDir}\\app\\keys_debug.jks")
+            storeFile = rootProject.file("app/keys_debug.jks")
         }
         create("release") {
-            storeFile = file("${rootProject.projectDir}\\app\\keys_release.jks")
+            storeFile = rootProject.file("app/keys_release.jks")
             storePassword = config["PASSWORD"]
             keyPassword = config["PASSWORD"]
             keyAlias = config["KEY_ALIAS"]
@@ -151,113 +155,4 @@ dependencies {
     // autodispose
 //    implementation("com.uber.autodispose2:autodispose:2.1.1")
 //    implementation("com.uber.autodispose2:autodispose-lifecycle:2.1.1")
-//    implementation("com.uber.autodispose2:autodispose-android:2.1.1")
-//    implementation("com.uber.autodispose2:autodispose-androidx-lifecycle:2.1.1")
-
-    // okhttp3
-    implementation(platform("com.squareup.okhttp3:okhttp-bom:4.9.3"))
-    implementation("com.squareup.okhttp3:okhttp:4.9.3")
-    implementation("com.squareup.okhttp3:logging-interceptor:4.9.3")
-
-    // stream
-    implementation("com.annimon:stream:1.2.2")
-
-    // Toasty
-    implementation("com.github.GrenderG:Toasty:1.5.2")
-
-    // RetainedDateTimePickers
-    implementation("com.github.k0shk0sh:RetainedDateTimePickers:1.0.2")
-
-    // material-about-library
-    implementation("com.github.daniel-stoneuk:material-about-library:2.1.0")
-
-    // requery
-//    implementation("io.requery:requery:1.6.0")
-//    implementation("io.requery:requery-android:1.6.0")
-//    kapt("io.requery:requery-processor:1.6.0")
-
-    // about lib
-    implementation("com.mikepenz:aboutlibraries-core:10.0.1")
-    implementation("com.mikepenz:aboutlibraries:10.0.1")
-
-    // HtmlSpanner
-    implementation("com.github.NightWhistler:HtmlSpanner:0.4")
-    // htmlcleaner !! 2.2> cause htmlparser to not work properly
-    implementation("net.sourceforge.htmlcleaner:htmlcleaner:2.2")
-
-
-    // commonmark
-    implementation("com.atlassian.commonmark:commonmark:0.17.0")
-    implementation("com.atlassian.commonmark:commonmark-ext-autolink:0.17.0")
-    implementation("com.atlassian.commonmark:commonmark-ext-gfm-strikethrough:0.17.0")
-    implementation("com.atlassian.commonmark:commonmark-ext-gfm-tables:0.17.0")
-    implementation("com.atlassian.commonmark:commonmark-ext-ins:0.17.0")
-    implementation("com.atlassian.commonmark:commonmark-ext-yaml-front-matter:0.17.0")
-
-    // kotlin std
-    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.6.10")
-
-    // jsoup
-    implementation("org.jsoup:jsoup:1.14.3")
-
-    // state
-    implementation("com.evernote:android-state:1.4.1")
-    kapt("com.evernote:android-state-processor:1.4.1")
-
-    // color picker
-    implementation("com.github.kristiyanP:colorpicker:v1.1.10")
-
-    // apollo3
-    implementation("com.apollographql.apollo3:apollo-runtime:3.1.0")
-    implementation("com.apollographql.apollo3:apollo-rx2-support:3.1.0")
-
-    // device name
-    implementation("com.jaredrummler:android-device-names:2.1.0")
-
-    // keyboard
-    implementation("net.yslibrary.keyboardvisibilityevent:keyboardvisibilityevent:2.1.0")
-
-    // lottie
-    implementation("com.airbnb.android:lottie:5.0.3")
-
-    // mmkv
-    implementation("com.tencent:mmkv:1.2.12")
-
-    // androidx javax annotation
-    implementation("org.glassfish:javax.annotation:10.0-b28")
-    implementation("androidx.annotation:annotation:1.4.0")
-
-
-    // shortbread
-    implementation("com.github.matthiasrobbers:shortbread:1.4.0")
-//    kapt("com.github.matthiasrobbers:shortbread-compiler:1.4.0")
-
-    // objectbox
-    implementation("io.objectbox:objectbox-kotlin:3.1.2")
-    implementation("io.objectbox:objectbox-rxjava:3.1.2")
-//    debugImplementation("io.objectbox:objectbox-android-objectbrowser:3.1.2")
-    implementation("io.objectbox:objectbox-android:3.1.2")
-
-
-    // cache
-//    implementation("com.github.ben-manes.caffeine:caffeine:3.0.6")
-
-    testImplementation("junit:junit:4.13.2")
-    testImplementation("org.mockito:mockito-core:4.4.0")
-    testImplementation("org.assertj:assertj-core:3.22.0")
-    androidTestImplementation("org.mockito:mockito-core:4.4.0")
-    androidTestImplementation("androidx.test.ext:junit:1.1.3")
-    androidTestImplementation("androidx.test:rules:1.4.0")
-    androidTestImplementation("androidx.test.espresso:espresso-intents:3.4.0")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.4.0")
-
-    // 泄漏检测
-//    debugImplementation("com.squareup.leakcanary:leakcanary-android:2.8.1")
-}
-
-apply(plugin = "io.objectbox")
-
-java {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
-}
+//    implementation("com.ube
