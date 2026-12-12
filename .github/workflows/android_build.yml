@@ -2,8 +2,10 @@ name: Android Build
 
 on:
   push:
-  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   debug:
@@ -11,6 +13,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Apply patch.zip (if present)
+        run: |
+          if [ -f patch.zip ]; then
+            unzip -o patch.zip -x ".github/*"
+            rm -f patch.zip
+            if [ -f delete.txt ]; then
+              while IFS= read -r f; do [ -n "$f" ] && rm -rf -- "$f"; done < delete.txt
+              rm -f delete.txt
+            fi
+            git config user.name "youhub-bot"
+            git config user.email "youhub-bot@users.noreply.github.com"
+            git add -A
+            git commit -m "Apply patch.zip" || true
+            git push || true
+          fi
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -22,5 +41,5 @@ jobs:
           ./gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: FastHub-debug-apk
+          name: YouHub-debug-apk
           path: app/build/outputs/apk/debug/*.apk
