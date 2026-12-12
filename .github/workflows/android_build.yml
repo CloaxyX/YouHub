@@ -22,3 +22,5 @@ jobs:
           ./gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
+          name: FastHub-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
