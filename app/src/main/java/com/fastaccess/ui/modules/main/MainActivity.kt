@@ -21,6 +21,9 @@ import com.fastaccess.ui.modules.main.MainMvp.NavigationType
 import com.fastaccess.ui.modules.main.issues.pager.MyIssuesPagerFragment
 import com.fastaccess.ui.modules.main.pullrequests.pager.MyPullsPagerFragment
 import com.fastaccess.ui.modules.notification.NotificationActivity
+import com.fastaccess.data.dao.GroupedNotificationModel
+import com.fastaccess.ui.modules.main.notifications.NotificationsHostFragment
+import com.fastaccess.ui.modules.notification.callback.OnNotificationChangedListener
 import com.fastaccess.ui.modules.search.SearchActivity
 import com.fastaccess.ui.modules.settings.SlackBottomSheetDialog
 import com.fastaccess.ui.modules.user.UserPagerActivity.Companion.startActivity
@@ -28,7 +31,8 @@ import com.fastaccess.utils.setOnThrottleClickListener
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import it.sephiroth.android.library.bottomnavigation.BottomNavigation
 
-class MainActivity : BaseActivity<MainMvp.View, MainPresenter>(), MainMvp.View {
+class MainActivity : BaseActivity<MainMvp.View, MainPresenter>(), MainMvp.View,
+    OnNotificationChangedListener {
     @JvmField
     @State
     @NavigationType
@@ -122,7 +126,7 @@ class MainActivity : BaseActivity<MainMvp.View, MainPresenter>(), MainMvp.View {
                     item.setIcon(R.drawable.ic_notifications_none).icon,
                     ViewHelper.getIconColor(this)
                 )
-                startActivity(Intent(this, NotificationActivity::class.java))
+                bottomNavigation!!.setSelectedIndex(MainMvp.NOTIFICATIONS, true)
                 return true
             }
             else -> return super.onOptionsItemSelected(item)
@@ -145,16 +149,6 @@ class MainActivity : BaseActivity<MainMvp.View, MainPresenter>(), MainMvp.View {
     }
 
     override fun onNavigationChanged(@NavigationType navType: Int) {
-        if (navType == MainMvp.PROFILE) {
-            presenter!!.onModuleChanged(supportFragmentManager, navType)
-            bottomNavigation!!.setSelectedIndex(this.navType, true)
-            return
-        }
-        if (navType == MainMvp.NOTIFICATIONS) {
-            startActivity(Intent(this, NotificationActivity::class.java))
-            bottomNavigation!!.setSelectedIndex(this.navType, true)
-            return
-        }
         this.navType = navType
         if (bottomNavigation!!.selectedIndex != navType) bottomNavigation!!.setSelectedIndex(
             navType,
@@ -166,6 +160,11 @@ class MainActivity : BaseActivity<MainMvp.View, MainPresenter>(), MainMvp.View {
 
     override fun onUpdateDrawerMenuHeader() {
         setupNavigationView()
+    }
+
+    override fun onNotificationChanged(notification: GroupedNotificationModel, index: Int) {
+        (supportFragmentManager.findFragmentByTag(NotificationsHostFragment.TAG)
+                as? NotificationsHostFragment)?.onNotificationChanged(notification, index)
     }
 
     override fun onOpenProfile() {

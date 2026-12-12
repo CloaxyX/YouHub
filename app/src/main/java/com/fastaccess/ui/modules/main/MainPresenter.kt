@@ -20,6 +20,8 @@ import com.fastaccess.ui.modules.feeds.FeedsFragment
 import com.fastaccess.ui.modules.feeds.FeedsFragment.Companion.newInstance
 import com.fastaccess.ui.modules.main.MainMvp.NavigationType
 import com.fastaccess.ui.modules.main.issues.pager.MyIssuesPagerFragment
+import com.fastaccess.ui.modules.main.notifications.NotificationsHostFragment
+import com.fastaccess.ui.modules.main.profile.ProfileHomeFragment
 import com.fastaccess.ui.modules.main.pullrequests.pager.MyPullsPagerFragment
 
 /**
@@ -43,7 +45,23 @@ class MainPresenter internal constructor() : BasePresenter<MainMvp.View>(), Main
             MyIssuesPagerFragment.TAG
         ) as MyIssuesPagerFragment?
         when (type) {
-            MainMvp.PROFILE -> sendToView { it.onOpenProfile() }
+            MainMvp.PROFILE -> {
+                val profileView = AppHelper.getFragmentByTag(fragmentManager, ProfileHomeFragment.TAG)
+                if (profileView == null) {
+                    onAddAndHide(fragmentManager, ProfileHomeFragment(), currentVisible!!)
+                } else {
+                    onShowHideFragment(fragmentManager, profileView, currentVisible!!)
+                }
+            }
+            MainMvp.NOTIFICATIONS -> {
+                val notificationsView =
+                    AppHelper.getFragmentByTag(fragmentManager, NotificationsHostFragment.TAG)
+                if (notificationsView == null) {
+                    onAddAndHide(fragmentManager, NotificationsHostFragment(), currentVisible!!)
+                } else {
+                    onShowHideFragment(fragmentManager, notificationsView, currentVisible!!)
+                }
+            }
             MainMvp.FEEDS -> if (homeView == null) {
                 onAddAndHide(
                     fragmentManager, newInstance(null),
