@@ -1,18 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="TextInputLayout" parent="Base.Widget.MaterialComponents.TextInputLayout">
+    <style name="TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="hintTextAppearance">@style/TextAppearance.AppCompat.Small</item>
     </style>
-    <style name="BaseThemLightNoActionBar" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="textInputStyle">
-            @style/TextInputLayout
-        </item>
+    <style name="BaseThemLightNoActionBar" parent="Theme.Material3.Light.NoActionBar">
+        <item name="textInputStyle">@style/TextInputLayout</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeM3.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeM3.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeM3.Large</item>
+        <item name="materialCardViewStyle">@style/CardM3</item>
     </style>
 
-    <style name="BaseThemNoActionBar" parent="Theme.MaterialComponents.NoActionBar">
-        <item name="textInputStyle">
-            @style/TextInputLayout
-        </item>
+    <style name="BaseThemNoActionBar" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="textInputStyle">@style/TextInputLayout</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeM3.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeM3.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeM3.Large</item>
+        <item name="materialCardViewStyle">@style/CardM3</item>
     </style>
 
     <style name="LoginTheme" parent="BaseThemLightNoActionBar">
@@ -54,5 +58,23 @@
         <item name="windowSplashScreenBackground">?colorPrimary</item>
         <item name="postSplashScreenTheme">@style/ThemeLight</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_screen_drawable</item>
+    </style>
+
+    <style name="ShapeM3.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+    <style name="ShapeM3.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+    <style name="ShapeM3.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+    <style name="CardM3" parent="Widget.Material3.CardView.Filled">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">?attr/card_background</item>
     </style>
 </resources>
