@@ -150,6 +150,11 @@ class MainActivity : BaseActivity<MainMvp.View, MainPresenter>(), MainMvp.View {
             bottomNavigation!!.setSelectedIndex(this.navType, true)
             return
         }
+        if (navType == MainMvp.NOTIFICATIONS) {
+            startActivity(Intent(this, NotificationActivity::class.java))
+            bottomNavigation!!.setSelectedIndex(this.navType, true)
+            return
+        }
         this.navType = navType
         if (bottomNavigation!!.selectedIndex != navType) bottomNavigation!!.setSelectedIndex(
             navType,
