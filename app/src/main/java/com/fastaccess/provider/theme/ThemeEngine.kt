@@ -29,8 +29,23 @@ object ThemeEngine {
         val themeMode = PrefGetter.getThemeType(activity)
         val themeColor = PrefGetter.getThemeColor(activity)
         activity.setTheme(getTheme(themeMode, themeColor))
+        applyWindowBackground(activity)
         setTaskDescription(activity)
         applyNavBarColor(activity)
+    }
+
+    /**
+     * The launcher activity starts with the splash theme (light) and the window background of that
+     * theme can stay in place. Re-apply the background of the chosen theme.
+     */
+    private fun applyWindowBackground(activity: Activity) {
+        val tv = android.util.TypedValue()
+        if (activity.theme.resolveAttribute(android.R.attr.windowBackground, tv, true) &&
+            tv.type >= android.util.TypedValue.TYPE_FIRST_COLOR_INT &&
+            tv.type <= android.util.TypedValue.TYPE_LAST_COLOR_INT
+        ) {
+            activity.window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(tv.data))
+        }
     }
 
     @JvmStatic
