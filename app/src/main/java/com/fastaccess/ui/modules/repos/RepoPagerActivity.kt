@@ -35,6 +35,7 @@ import com.fastaccess.ui.base.BaseActivity
 import com.fastaccess.ui.modules.filter.issues.FilterIssuesActivity
 import com.fastaccess.ui.modules.main.MainActivity.Companion.launchMainActivity
 import com.fastaccess.ui.modules.repos.RepoPagerMvp.RepoNavigationType
+import com.fastaccess.ui.modules.repos.home.RepoHomeActivity
 import com.fastaccess.ui.modules.repos.code.RepoCodePagerFragment
 import com.fastaccess.ui.modules.repos.extras.labels.LabelsDialogFragment
 import com.fastaccess.ui.modules.repos.extras.license.RepoLicenseBottomSheet.Companion.newInstance
@@ -736,7 +737,7 @@ class RepoPagerActivity : BaseActivity<RepoPagerMvp.View, RepoPagerPresenter>(),
         @JvmStatic
         fun startRepoPager(context: Context, nameParser: NameParser) {
             if (!isEmpty(nameParser.name) && !isEmpty(nameParser.username)) {
-                val intent = Intent(context, RepoPagerActivity::class.java)
+                val intent = Intent(context, RepoHomeActivity::class.java)
                 intent.putExtras(
                     Bundler.start()
                         .put(BundleConstant.ID, nameParser.name)
@@ -752,9 +753,15 @@ class RepoPagerActivity : BaseActivity<RepoPagerMvp.View, RepoPagerPresenter>(),
         @JvmOverloads
         fun createIntent(
             context: Context, repoId: String, login: String,
-            @RepoNavigationType navType: Int = RepoPagerMvp.CODE, showWhat: Int = -1
+            @RepoNavigationType navType: Int = RepoPagerMvp.CODE, showWhat: Int = -1,
+            classic: Boolean = false
         ): Intent {
-            val intent = Intent(context, RepoPagerActivity::class.java)
+            val target = if (!classic && navType == RepoPagerMvp.CODE && showWhat == -1) {
+                RepoHomeActivity::class.java
+            } else {
+                RepoPagerActivity::class.java
+            }
+            val intent = Intent(context, target)
             intent.putExtras(
                 Bundler.start()
                     .put(BundleConstant.ID, repoId)

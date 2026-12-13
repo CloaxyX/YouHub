@@ -104,6 +104,12 @@
                 android:value=".ui.modules.main.MainActivity" />
         </activity>
         <activity
+            android:name=".ui.modules.repos.home.RepoHomeActivity"
+            android:exported="false"
+            android:label="@string/repo"
+            android:parentActivityName=".ui.modules.main.MainActivity"
+            android:theme="@style/Theme.App.RepoHome" />
+        <activity
             android:name=".ui.modules.repos.RepoPagerActivity"
             android:label="@string/repo"
             android:parentActivityName=".ui.modules.main.MainActivity">

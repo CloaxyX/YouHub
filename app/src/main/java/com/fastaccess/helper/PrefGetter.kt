@@ -280,7 +280,9 @@ object PrefGetter {
                 }
             }
         }
-        return LIGHT
+        // nothing chosen yet: follow the system (dark / light)
+        val night = resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK
+        return if (night == android.content.res.Configuration.UI_MODE_NIGHT_YES) DARK else LIGHT
     }
 
     @ThemeColor

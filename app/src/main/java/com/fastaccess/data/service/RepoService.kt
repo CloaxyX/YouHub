@@ -222,6 +222,26 @@ interface RepoService {
         @Path("repo") repo: String
     ): Observable<Pageable<User>>
 
+    @GET("repos/{owner}/{repo}/languages")
+    fun getLanguages(
+        @Path("owner") owner: String,
+        @Path("repo") repo: String
+    ): Observable<ResponseBody>
+
+    @GET("repos/{owner}/{repo}/compare/{basehead}")
+    fun compare(
+        @Path("owner") owner: String,
+        @Path("repo") repo: String,
+        @Path(value = "basehead", encoded = true) basehead: String
+    ): Observable<ResponseBody>
+
+    @POST("repos/{owner}/{repo}/merge-upstream")
+    fun syncFork(
+        @Path("owner") owner: String,
+        @Path("repo") repo: String,
+        @Body body: HashMap<String, String>
+    ): Observable<ResponseBody>
+
     @GET("repos/{owner}/{repo}/branches")
     fun getBranches(
         @Path("owner") owner: String, @Path("repo") repo: String,

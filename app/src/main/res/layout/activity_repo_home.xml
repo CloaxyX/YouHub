@@ -1,0 +1,866 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0D1117"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- top bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <ImageView
+            android:id="@+id/ghBack"
+            style="@style/GhBtn"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="14dp"
+            android:contentDescription="Back"
+            android:padding="8dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:src="@drawable/gh_ic_back"
+            android:tint="#E6EDF3"/>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/ghTitleOwner"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#9198A1"
+                android:textSize="13sp"/>
+
+            <TextView
+                android:id="@+id/ghTitleRepo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/gh_ic_book"
+                android:drawablePadding="6dp"
+                android:drawableTint="#E6EDF3"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#E6EDF3"
+                android:textSize="17sp"
+                android:textStyle="bold"/>
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/ghMenu"
+            style="@style/GhBtn"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="0dp"
+            android:contentDescription="Menu"
+            android:padding="8dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:src="@drawable/gh_ic_more"
+            android:tint="#E6EDF3"/>
+    </LinearLayout>
+
+    <!-- tabs -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp">
+
+            <TextView
+                android:id="@+id/ghTabCode"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_gh_tab_selected"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="Code"
+                android:textColor="#E6EDF3"
+                android:textSize="15sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/ghTabIssues"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="Issues"
+                android:textColor="#E6EDF3"
+                android:textSize="15sp"/>
+
+            <TextView
+                android:id="@+id/ghTabPulls"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="Pull requests"
+                android:textColor="#E6EDF3"
+                android:textSize="15sp"/>
+
+            <TextView
+                android:id="@+id/ghTabMore"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:drawableEnd="@drawable/gh_ic_dropdown"
+                android:drawableTint="#C9D1D9"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="10dp"
+                android:text="More"
+                android:textColor="#E6EDF3"
+                android:textSize="15sp"/>
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#30363D"/>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/ghScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="14dp"
+            android:paddingBottom="32dp">
+
+            <!-- header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/ghOwnerAvatar"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:scaleType="centerCrop"
+                    app:shapeAppearanceOverlay="@style/ShapeGh.Circle"
+                    app:strokeColor="#30363D"
+                    app:strokeWidth="1dp"/>
+
+                <TextView
+                    android:id="@+id/ghRepoName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="#E6EDF3"
+                    android:textSize="24sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/ghVisibility"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_gh_pill"
+                    android:paddingStart="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="3dp"
+                    android:textColor="#9198A1"
+                    android:textSize="13sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/ghForkedFrom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:textColor="#9198A1"
+                android:textSize="14sp"
+                android:visibility="gone"/>
+
+            <!-- action buttons -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="8dp">
+
+                    <LinearLayout
+                        android:id="@+id/ghBtnPin"
+                        style="@style/GhBtn">
+
+                        <ImageView
+                            android:id="@+id/ghPinIcon"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/gh_ic_pin"
+                            android:tint="#C9D1D9"/>
+
+                        <TextView
+                            android:id="@+id/ghPinLabel"
+                            style="@style/GhBtnLabel"
+                            android:layout_marginStart="8dp"
+                            android:text="Pin"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/ghBtnWatch"
+                        style="@style/GhBtn">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/gh_ic_eye"
+                            android:tint="#C9D1D9"/>
+
+                        <TextView
+                            android:id="@+id/ghWatchLabel"
+                            style="@style/GhBtnLabel"
+                            android:layout_marginStart="8dp"
+                            android:text="Watch"/>
+
+                        <TextView
+                            android:id="@+id/ghWatchCount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_gh_count"
+                            android:paddingStart="8dp"
+                            android:paddingTop="1dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="1dp"
+                            android:text="0"
+                            android:textColor="#E6EDF3"
+                            android:textSize="12sp"
+                            android:textStyle="bold"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/ghBtnFork"
+                        style="@style/GhBtn">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/gh_ic_fork"
+                            android:tint="#C9D1D9"/>
+
+                        <TextView
+                            style="@style/GhBtnLabel"
+                            android:layout_marginStart="8dp"
+                            android:text="Fork"/>
+
+                        <TextView
+                            android:id="@+id/ghForkCount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_gh_count"
+                            android:paddingStart="8dp"
+                            android:paddingTop="1dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="1dp"
+                            android:text="0"
+                            android:textColor="#E6EDF3"
+                            android:textSize="12sp"
+                            android:textStyle="bold"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/ghBtnStar"
+                        style="@style/GhBtn"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp">
+
+                        <ImageView
+                            android:id="@+id/ghStarIcon"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/gh_ic_star"
+                            android:tint="#C9D1D9"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginEnd="16dp"
+                android:background="#30363D"/>
+
+            <!-- about -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <TextView
+                    style="@style/GhSideTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="About"/>
+
+                <ImageView
+                    android:id="@+id/ghAboutGear"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:contentDescription="Settings"
+                    android:src="@drawable/gh_ic_gear"
+                    android:tint="#C9D1D9"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/ghDesc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="#C9D1D9"
+                android:textSize="16sp"/>
+
+            <TextView
+                android:id="@+id/ghRowReadme"
+                style="@style/GhMuted"
+                android:layout_marginTop="14dp"
+                android:drawableStart="@drawable/gh_ic_book"
+                android:drawablePadding="12dp"
+                android:drawableTint="#9198A1"
+                android:foreground="?attr/selectableItemBackground"
+                android:paddingStart="16dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="6dp"
+                android:text="Readme"
+                android:textSize="15sp"/>
+
+            <TextView
+                android:id="@+id/ghRowLicense"
+                style="@style/GhMuted"
+                android:drawableStart="@drawable/gh_ic_law"
+                android:drawablePadding="12dp"
+                android:drawableTint="#9198A1"
+                android:foreground="?attr/selectableItemBackground"
+                android:paddingStart="16dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="6dp"
+                android:text="License"
+                android:textSize="15sp"/>
+
+            <TextView
+                android:id="@+id/ghRowActivity"
+                style="@style/GhMuted"
+                android:drawableStart="@drawable/gh_ic_pulse"
+                android:drawablePadding="12dp"
+                android:drawableTint="#9198A1"
+                android:foreground="?attr/selectableItemBackground"
+                android:paddingStart="16dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="6dp"
+                android:text="Activity"
+                android:textSize="15sp"/>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <TextView
+                        android:id="@+id/ghCountStars"
+                        style="@style/GhMuted"
+                        android:layout_marginEnd="18dp"
+                        android:drawableStart="@drawable/gh_ic_star"
+                        android:drawablePadding="8dp"
+                        android:drawableTint="#9198A1"
+                        android:textSize="15sp"/>
+
+                    <TextView
+                        android:id="@+id/ghCountWatching"
+                        style="@style/GhMuted"
+                        android:layout_marginEnd="18dp"
+                        android:drawableStart="@drawable/gh_ic_eye"
+                        android:drawablePadding="8dp"
+                        android:drawableTint="#9198A1"
+                        android:textSize="15sp"/>
+
+                    <TextView
+                        android:id="@+id/ghCountForks"
+                        style="@style/GhMuted"
+                        android:drawableStart="@drawable/gh_ic_fork"
+                        android:drawablePadding="8dp"
+                        android:drawableTint="#9198A1"
+                        android:textSize="15sp"/>
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="#30363D"/>
+
+            <!-- branch row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <LinearLayout
+                    android:id="@+id/ghBtnBranch"
+                    style="@style/GhBtn"
+                    android:layout_height="42dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/gh_ic_branch"
+                        android:tint="#C9D1D9"/>
+
+                    <TextView
+                        android:id="@+id/ghBranchLabel"
+                        style="@style/GhBtnLabel"
+                        android:layout_marginStart="8dp"
+                        android:maxLines="1"
+                        android:textSize="15sp"/>
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/gh_ic_dropdown"
+                        android:tint="#C9D1D9"/>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"/>
+
+                <LinearLayout
+                    android:id="@+id/ghBtnCode"
+                    style="@style/GhBtn"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_gh_green">
+
+                    <TextView
+                        style="@style/GhBtnLabel"
+                        android:text="Code"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"/>
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/gh_ic_dropdown"
+                        android:tint="#FFFFFF"/>
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/ghBtnRepoMore"
+                    style="@style/GhBtn"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="0dp"
+                    android:contentDescription="More"
+                    android:padding="9dp"
+                    android:paddingStart="9dp"
+                    android:paddingEnd="9dp"
+                    android:src="@drawable/gh_ic_more"
+                    android:tint="#C9D1D9"/>
+            </LinearLayout>
+
+            <!-- fork banner -->
+            <LinearLayout
+                android:id="@+id/ghForkBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/bg_gh_card"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/ghForkText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#E6EDF3"
+                    android:textSize="15sp"/>
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/ghBtnContribute"
+                            style="@style/GhBtn">
+
+                            <ImageView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/gh_ic_fork"
+                                android:tint="#C9D1D9"/>
+
+                            <TextView
+                                style="@style/GhBtnLabel"
+                                android:layout_marginStart="8dp"
+                                android:text="Contribute"/>
+
+                            <ImageView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/gh_ic_dropdown"
+                                android:tint="#C9D1D9"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/ghBtnSync"
+                            style="@style/GhBtn">
+
+                            <TextView
+                                android:id="@+id/ghSyncLabel"
+                                style="@style/GhBtnLabel"
+                                android:text="Sync fork"/>
+
+                            <ImageView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/gh_ic_dropdown"
+                                android:tint="#C9D1D9"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </HorizontalScrollView>
+            </LinearLayout>
+
+            <!-- files card -->
+            <LinearLayout
+                android:id="@+id/ghFilesCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/bg_gh_card"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="14dp">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/ghCommitAvatar"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:scaleType="centerCrop"
+                        app:shapeAppearanceOverlay="@style/ShapeGh.Circle"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/ghCommitHead"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textColor="#E6EDF3"
+                            android:textSize="15sp"/>
+
+                        <TextView
+                            android:id="@+id/ghCommitMsg"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textColor="#9198A1"
+                            android:textSize="13sp"/>
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/ghCommitHistory"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="10dp"
+                        android:contentDescription="History"
+                        android:src="@drawable/gh_ic_history"
+                        android:tint="#C9D1D9"/>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#30363D"/>
+
+                <LinearLayout
+                    android:id="@+id/ghFilesList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"/>
+
+                <TextView
+                    android:id="@+id/ghViewAll"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center"
+                    android:padding="14dp"
+                    android:text="View all files"
+                    android:textColor="#4493F8"
+                    android:textSize="15sp"/>
+            </LinearLayout>
+
+            <!-- readme card -->
+            <LinearLayout
+                android:id="@+id/ghReadmeCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/bg_gh_card"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_gh_tab_selected"
+                    android:gravity="center"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="README"
+                    android:textColor="#E6EDF3"
+                    android:textSize="15sp"
+                    android:textStyle="bold"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#30363D"/>
+
+                <WebView
+                    android:id="@+id/ghReadme"
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp"/>
+            </LinearLayout>
+
+            <!-- sidebar sections -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="16dp"
+                android:background="#30363D"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    style="@style/GhSideTitle"
+                    android:text="Releases"/>
+
+                <TextView
+                    android:id="@+id/ghReleaseText"
+                    style="@style/GhMuted"
+                    android:layout_marginTop="10dp"
+                    android:text="Loading…"/>
+
+                <TextView
+                    android:id="@+id/ghReleaseLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Create a new release"
+                    android:textColor="#4493F8"
+                    android:textSize="14sp"/>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="#30363D"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    style="@style/GhSideTitle"
+                    android:text="Packages"/>
+
+                <TextView
+                    android:id="@+id/ghPackagesLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="View packages on GitHub"
+                    android:textColor="#4493F8"
+                    android:textSize="14sp"/>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="#30363D"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    style="@style/GhSideTitle"
+                    android:text="Contributors"/>
+
+                <LinearLayout
+                    android:id="@+id/ghContribRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal"/>
+
+                <TextView
+                    android:id="@+id/ghContribText"
+                    style="@style/GhMuted"
+                    android:layout_marginTop="10dp"
+                    android:text="Loading…"/>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="#30363D"/>
+
+            <LinearLayout
+                android:id="@+id/ghLangSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    style="@style/GhSideTitle"
+                    android:text="Languages"/>
+
+                <LinearLayout
+                    android:id="@+id/ghLangBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal"/>
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/ghLangLegend"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    app:chipSpacingHorizontal="14dp"
+                    app:chipSpacingVertical="6dp"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/ghStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="16dp"
+                android:textColor="#9198A1"
+                android:textSize="15sp"
+                android:visibility="gone"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
