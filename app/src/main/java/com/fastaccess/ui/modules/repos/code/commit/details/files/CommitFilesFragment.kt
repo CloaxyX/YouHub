@@ -19,7 +19,6 @@ import com.fastaccess.provider.scheme.SchemeParser.launchUri
 import com.fastaccess.ui.adapter.CommitFilesAdapter
 import com.fastaccess.ui.base.BaseFragment
 import com.fastaccess.ui.delegate.viewFind
-import com.fastaccess.ui.modules.main.premium.PremiumActivity.Companion.startActivity
 import com.fastaccess.ui.modules.repos.code.commit.details.CommitPagerMvp
 import com.fastaccess.ui.modules.repos.pull_requests.pull_request.details.files.fullscreen.FullScreenFileChangeActivity.Companion.startLauncherForResult
 import com.fastaccess.ui.modules.reviews.AddReviewDialogFragment.Companion.newInstance
@@ -172,7 +171,6 @@ class CommitFilesFragment : BaseFragment<CommitFilesMvp.View, CommitFilesPresent
             )
                 .show(childFragmentManager, "AddReviewDialogFragment")
         } else {
-            startActivity(requireContext())
         }
     }
 

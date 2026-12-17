@@ -35,7 +35,6 @@ import com.fastaccess.ui.modules.editor.comment.CommentEditorFragment
 import com.fastaccess.ui.modules.gists.GistsListActivity
 import com.fastaccess.ui.modules.gists.create.CreateGistActivity.Companion.launcher
 import com.fastaccess.ui.modules.gists.gist.comments.GistCommentsFragment
-import com.fastaccess.ui.modules.main.premium.PremiumActivity.Companion.startActivity
 import com.fastaccess.ui.widgets.AvatarLayout
 import com.fastaccess.ui.widgets.FontTextView
 import com.fastaccess.ui.widgets.ForegroundImageView
@@ -114,7 +113,6 @@ class GistActivity : BaseActivity<GistMvp.View, GistPresenter>(), GistMvp.View {
         if (isProEnabled || isAllFeaturesUnlocked) {
             if (presenter!!.gist != null) launcher(this, launcher, presenter!!.gist!!)
         } else {
-            startActivity(this)
         }
     }
 
@@ -122,7 +120,6 @@ class GistActivity : BaseActivity<GistMvp.View, GistPresenter>(), GistMvp.View {
         if (isProEnabled) {
             presenter!!.onPinUnpinGist()
         } else {
-            startActivity(this)
         }
     }
 

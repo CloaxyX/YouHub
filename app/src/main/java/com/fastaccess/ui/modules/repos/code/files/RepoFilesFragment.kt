@@ -31,7 +31,6 @@ import com.fastaccess.ui.adapter.RepoFilesAdapter
 import com.fastaccess.ui.base.BaseFragment
 import com.fastaccess.ui.delegate.viewFind
 import com.fastaccess.ui.modules.code.CodeViewerActivity.Companion.startActivity
-import com.fastaccess.ui.modules.main.premium.PremiumActivity.Companion.startActivity
 import com.fastaccess.ui.modules.repos.RepoPagerMvp
 import com.fastaccess.ui.modules.repos.code.files.activity.RepoFilesActivity.Companion.startActivity
 import com.fastaccess.ui.modules.repos.code.files.paths.RepoFilePathFragment
@@ -152,7 +151,6 @@ class RepoFilesFragment : BaseFragment<RepoFilesMvp.View, RepoFilesPresenter>(),
                         startForResult(requireContext(), launcher, fileModel, isEnterprise)
                     }
                 } else {
-                    startActivity(requireContext())
                 }
                 R.id.deleteFile -> if (isProEnabled || isAllFeaturesUnlocked) {
                     newInstance(position, model.name!!)
@@ -161,7 +159,6 @@ class RepoFilesFragment : BaseFragment<RepoFilesMvp.View, RepoFilesPresenter>(),
                             DeleteFileBottomSheetFragment::class.java.simpleName
                         )
                 } else {
-                    startActivity(requireContext())
                 }
             }
             true

@@ -16,7 +16,6 @@ import com.fastaccess.provider.rest.loadmore.OnLoadMore
 import com.fastaccess.ui.adapter.ColumnCardAdapter
 import com.fastaccess.ui.base.BaseFragment
 import com.fastaccess.ui.delegate.viewFind
-import com.fastaccess.ui.modules.main.premium.PremiumActivity
 import com.fastaccess.ui.modules.repos.projects.crud.ProjectCurdDialogFragment
 import com.fastaccess.ui.modules.repos.projects.details.ProjectPagerMvp
 import com.fastaccess.ui.widgets.FontTextView
@@ -259,7 +258,6 @@ class ProjectColumnFragment : BaseFragment<ProjectColumnMvp.View, ProjectColumnP
         if (PrefGetter.isProEnabled || PrefGetter.isAllFeaturesUnlocked) {
             true
         } else {
-            PremiumActivity.startActivity(requireContext())
             false
         }
 

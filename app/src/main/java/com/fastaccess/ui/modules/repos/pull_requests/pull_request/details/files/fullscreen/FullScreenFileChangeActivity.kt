@@ -20,7 +20,6 @@ import com.fastaccess.helper.Bundler
 import com.fastaccess.helper.PrefGetter
 import com.fastaccess.ui.adapter.CommitLinesAdapter
 import com.fastaccess.ui.base.BaseActivity
-import com.fastaccess.ui.modules.main.premium.PremiumActivity
 import com.fastaccess.ui.modules.reviews.AddReviewDialogFragment
 import com.fastaccess.ui.widgets.StateLayout
 import com.fastaccess.ui.widgets.recyclerview.DynamicRecyclerView
@@ -129,7 +128,6 @@ class FullScreenFileChangeActivity :
             )
                 .show(supportFragmentManager, "AddReviewDialogFragment")
         } else {
-            PremiumActivity.startActivity(this)
         }
     }
 

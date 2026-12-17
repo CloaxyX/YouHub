@@ -35,7 +35,6 @@ import com.fastaccess.ui.adapter.FragmentsPagerAdapter
 import com.fastaccess.ui.base.BaseActivity
 import com.fastaccess.ui.base.BaseFragment
 import com.fastaccess.ui.modules.editor.comment.CommentEditorFragment
-import com.fastaccess.ui.modules.main.premium.PremiumActivity.Companion.startActivity
 import com.fastaccess.ui.modules.repos.RepoPagerActivity
 import com.fastaccess.ui.modules.repos.RepoPagerMvp
 import com.fastaccess.ui.modules.repos.extras.assignees.AssigneesDialogFragment
@@ -261,7 +260,6 @@ open class PullRequestPagerActivity :
             if (isProEnabled) {
                 addPrReview()
             } else {
-                startActivity(this)
             }
             return true
         } else if (item.itemId == R.id.subscribe) {
@@ -274,7 +272,6 @@ open class PullRequestPagerActivity :
             if (isProEnabled) {
                 presenter!!.onPinUnpinPullRequest()
             } else {
-                startActivity(this)
             }
             return true
         }

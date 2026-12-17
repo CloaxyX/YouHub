@@ -23,7 +23,6 @@ import com.fastaccess.provider.rest.RestProvider.downloadFile
 import com.fastaccess.ui.adapter.RepoFilePathsAdapter
 import com.fastaccess.ui.base.BaseFragment
 import com.fastaccess.ui.delegate.viewFind
-import com.fastaccess.ui.modules.main.premium.PremiumActivity.Companion.startActivity
 import com.fastaccess.ui.modules.repos.RepoPagerMvp
 import com.fastaccess.ui.modules.repos.code.files.RepoFilesFragment
 import com.fastaccess.ui.modules.repos.extras.branches.pager.BranchesPagerFragment.Companion.newInstance
@@ -89,7 +88,6 @@ class RepoFilePathFragment : BaseFragment<RepoFilePathMvp.View, RepoFilePathPres
             )
             startForResult(requireContext(), launcher, fileModel, isEnterprise)
         } else {
-            startActivity(requireContext())
         }
     }
 

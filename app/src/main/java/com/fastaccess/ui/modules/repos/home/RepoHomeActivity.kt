@@ -131,7 +131,7 @@ class RepoHomeActivity : AppCompatActivity() {
     private fun setupClicks() {
         findViewById<View>(R.id.ghBack).setOnClickListener { finish() }
         findViewById<View>(R.id.ghMenu).setOnClickListener { showRepoMenu(it) }
-        findViewById<View>(R.id.ghBtnRepoMore).setOnClickListener { showRepoMenu(it) }
+        findViewById<View>(R.id.ghBtnRepoMore).setOnClickListener { showFilesMenu(it) }
         findViewById<View>(R.id.ghTabIssues).setOnClickListener { openClassic(RepoPagerMvp.ISSUES) }
         findViewById<View>(R.id.ghTabPulls).setOnClickListener { openClassic(RepoPagerMvp.PULL_REQUEST) }
         findViewById<View>(R.id.ghTabMore).setOnClickListener { showMoreTabs(it) }
@@ -284,7 +284,7 @@ class RepoHomeActivity : AppCompatActivity() {
         filesList.removeAllViews()
         disposables.add(
             RxHelper.getObservable(
-                svc().getRepoFiles(owner, name, "", branch).map { body ->
+                svc().getRootContents(owner, name, branch).map { body ->
                     val arr = JSONArray(body.string())
                     val list = ArrayList<FileItem>()
                     for (i in 0 until arr.length()) {
@@ -293,8 +293,22 @@ class RepoHomeActivity : AppCompatActivity() {
                     }
                     list.sortedWith(compareBy<FileItem> { !it.isDir }.thenBy { it.name.lowercase() })
                 }
-            ).subscribe({ items -> bindFiles(items) }, { it.printStackTrace() })
+            ).subscribe({ items -> bindFiles(items) }, {
+                it.printStackTrace()
+                showFilesError(it.message ?: it.javaClass.simpleName)
+            })
         )
+    }
+
+    private fun showFilesError(message: String) {
+        filesList.removeAllViews()
+        val pad = (14 * resources.displayMetrics.density).toInt()
+        filesList.addView(TextView(this).apply {
+            text = "Couldn't load files: $message"
+            setTextColor(Color.parseColor("#F85149"))
+            textSize = 14f
+            setPadding(pad, pad, pad, pad)
+        })
     }
 
     private fun bindFiles(items: List<FileItem>) {
@@ -348,7 +362,7 @@ class RepoHomeActivity : AppCompatActivity() {
                 findViewById<TextView>(R.id.ghCommitHead).text = head
                 findViewById<TextView>(R.id.ghCommitMsg).text =
                     c.gitCommit?.message?.lineSequence()?.firstOrNull() ?: ""
-                Glide.with(this).load(c.author?.avatarUrl).circleCrop()
+                Glide.with(this).load(c.author?.avatarUrl ?: repo?.owner?.avatarUrl).circleCrop()
                     .into(findViewById<ShapeableImageView>(R.id.ghCommitAvatar))
             }, { })
         )
@@ -661,6 +675,46 @@ class RepoHomeActivity : AppCompatActivity() {
             true
         }
         m.show()
+    }
+
+    private fun showFilesMenu(anchor: View) {
+        val m = PopupMenu(this, anchor)
+        listOf("Branches", "Tags", "Go to file", "Create new file", "Upload file")
+            .forEachIndexed { i, title -> m.menu.add(0, i, i, title) }
+        m.setOnMenuItemClickListener {
+            val ref = Uri.encode(branch, "/")
+            when (it.itemId) {
+                0 -> showBranchList()
+                1 -> openWeb("$canonicalUrl/tags")
+                2 -> openWeb("$canonicalUrl/find/$ref")
+                3 -> openWeb("$canonicalUrl/new/$ref")
+                4 -> openWeb("$canonicalUrl/upload/$ref")
+            }
+            true
+        }
+        m.show()
+    }
+
+    private fun showBranchList() {
+        disposables.add(
+            RxHelper.getObservable(svc().getBranches(owner, name, 1)).subscribe({ p ->
+                val names = (p.items ?: emptyList()).mapNotNull { it.name }.toTypedArray()
+                if (names.isEmpty()) {
+                    toast("No branches")
+                    return@subscribe
+                }
+                val dialog = AlertDialog.Builder(this)
+                    .setTitle("Branches")
+                    .setSingleChoiceItems(names, names.indexOf(branch)) { d, i ->
+                        branch = names[i]
+                        loadBranchContent()
+                        d.dismiss()
+                    }
+                    .setNegativeButton("Cancel", null)
+                if (p.next > 0) dialog.setNeutralButton("All on GitHub") { _, _ -> openWeb("$canonicalUrl/branches/all") }
+                dialog.show()
+            }, { toast("Couldn't load branches") })
+        )
     }
 
     private fun showRepoMenu(anchor: View) {

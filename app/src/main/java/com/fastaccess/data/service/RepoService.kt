@@ -177,6 +177,12 @@ interface RepoService {
         @Path("id") id: Long
     ): Observable<Response<Boolean>>
 
+    @GET("repos/{owner}/{repo}/contents")
+    fun getRootContents(
+        @Path("owner") owner: String, @Path("repo") repo: String,
+        @Query("ref") ref: String
+    ): Observable<okhttp3.ResponseBody>
+
     @GET("repos/{owner}/{repo}/contents/{path}")
     fun getRepoFiles(
         @Path("owner") owner: String, @Path("repo") repo: String,

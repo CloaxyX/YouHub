@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="splash_bg">#FFFFFF</color>
+    <color name="login_form_card">#FAFAFA</color>
+    <color name="login_bg_top">#1A237E</color>
+    <color name="login_bg_bottom">#3949AB</color>
+    <color name="login_card">#FFFFFF</color>
+    <color name="login_title">#1A237E</color>
+    <color name="login_icon">#000000</color>
+    <color name="login_accent">#3949AB</color>
+    <color name="login_hint">#5C6BC0</color>
+    <color name="login_text">#616161</color>
+    <color name="login_muted">#757575</color>
+    <color name="login_line">#1F000000</color>
+    <color name="login_extra">#7B1FA2</color>
+    <color name="login_button">#3949AB</color>
+    <style name="AppStartTheme" parent="ThemeLight"/>
+    <style name="LoginThemeBase" parent="BaseThemLightNoActionBar"/>
+</resources>

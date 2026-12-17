@@ -423,7 +423,7 @@ object PrefGetter {
     }
 
     val isAmlodEnabled: Boolean
-        get() = PrefHelper.getBoolean(AMLOD_THEME_ENABLED)
+        get() = true
 
     fun enableMidNightBlueTheme() {
         PrefHelper.putAny(MIDNIGHTBLUE_THEME_ENABLED, true)
@@ -433,7 +433,7 @@ object PrefGetter {
         get() = PrefHelper.getBoolean(MIDNIGHTBLUE_THEME_ENABLED)
 
     val isBluishEnabled: Boolean
-        get() = PrefHelper.getBoolean(BLUISH_THEME_ENABLED)
+        get() = true
 
     fun enableBluishTheme() {
         PrefHelper.putAny(BLUISH_THEME_ENABLED, true)
@@ -451,13 +451,13 @@ object PrefGetter {
     }
 
     val isEnterpriseEnabled: Boolean
-        get() = PrefHelper.getBoolean(ENTERPRISE_ITEM)
+        get() = true
 
     val isAllFeaturesUnlocked: Boolean
-        get() = isProEnabled && isEnterprise
+        get() = true
 
     val isProEnabled: Boolean
-        get() = PrefHelper.getBoolean(PRO_ITEMS)
+        get() = true
 
     fun hasSupported(): Boolean {
         return isProEnabled || isAmlodEnabled || isBluishEnabled

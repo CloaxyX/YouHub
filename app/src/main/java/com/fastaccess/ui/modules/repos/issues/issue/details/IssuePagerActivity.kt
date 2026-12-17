@@ -29,7 +29,6 @@ import com.fastaccess.provider.scheme.LinkParserHelper.isEnterprise
 import com.fastaccess.ui.adapter.FragmentsPagerAdapter
 import com.fastaccess.ui.base.BaseActivity
 import com.fastaccess.ui.modules.editor.comment.CommentEditorFragment
-import com.fastaccess.ui.modules.main.premium.PremiumActivity.Companion.startActivity
 import com.fastaccess.ui.modules.repos.RepoPagerActivity
 import com.fastaccess.ui.modules.repos.RepoPagerMvp
 import com.fastaccess.ui.modules.repos.extras.assignees.AssigneesDialogFragment
@@ -236,7 +235,6 @@ class IssuePagerActivity : BaseActivity<IssuePagerMvp.View, IssuePagerPresenter>
                 if (isProEnabled) {
                     presenter!!.onPinUnpinIssue()
                 } else {
-                    startActivity(this)
                 }
                 return true
             }

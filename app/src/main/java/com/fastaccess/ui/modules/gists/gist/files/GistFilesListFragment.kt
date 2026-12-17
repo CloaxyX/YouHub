@@ -21,7 +21,6 @@ import com.fastaccess.ui.modules.code.CodeViewerActivity.Companion.startActivity
 import com.fastaccess.ui.modules.gists.create.dialog.AddGistBottomSheetDialog.Companion.TAG
 import com.fastaccess.ui.modules.gists.create.dialog.AddGistBottomSheetDialog.Companion.newInstance
 import com.fastaccess.ui.modules.gists.gist.GistFragmentHelper
-import com.fastaccess.ui.modules.main.premium.PremiumActivity.Companion.startActivity
 import com.fastaccess.ui.widgets.StateLayout
 import com.fastaccess.ui.widgets.dialog.MessageDialogView
 import com.fastaccess.ui.widgets.dialog.MessageDialogView.Companion.newInstance
@@ -114,7 +113,6 @@ class GistFilesListFragment : BaseFragment<GistFilesListMvp.View, GistFilesListP
             newInstance(null, -1)
                 .show(childFragmentManager, TAG)
         } else {
-            startActivity(requireContext())
         }
     }
 

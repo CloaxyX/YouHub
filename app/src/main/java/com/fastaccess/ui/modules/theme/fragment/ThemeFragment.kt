@@ -13,7 +13,6 @@ import androidx.appcompat.widget.Toolbar
 import com.fastaccess.R
 import com.fastaccess.helper.*
 import com.fastaccess.ui.base.BaseFragment
-import com.fastaccess.ui.modules.main.premium.PremiumActivity
 import com.fastaccess.ui.widgets.SpannableBuilder
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 
@@ -125,7 +124,6 @@ class ThemeFragment : BaseFragment<ThemeFragmentMvp.View, ThemeFragmentPresenter
         if (PrefGetter.isBluishEnabled || PrefGetter.isProEnabled) {
             setTheme(getString(R.string.bluish_theme))
         } else {
-            PremiumActivity.startActivity(requireContext())
         }
     }
 
@@ -134,7 +132,6 @@ class ThemeFragment : BaseFragment<ThemeFragmentMvp.View, ThemeFragmentPresenter
         if (PrefGetter.isAmlodEnabled || PrefGetter.isProEnabled) {
             setTheme(getString(R.string.amlod_theme_mode))
         } else {
-            PremiumActivity.startActivity(requireContext())
         }
     }
 
@@ -143,7 +140,6 @@ class ThemeFragment : BaseFragment<ThemeFragmentMvp.View, ThemeFragmentPresenter
         if (PrefGetter.isProEnabled || PrefGetter.isAllFeaturesUnlocked) {
             setTheme(getString(R.string.mid_night_blue_theme_mode))
         } else {
-            PremiumActivity.startActivity(requireContext())
         }
     }
 
