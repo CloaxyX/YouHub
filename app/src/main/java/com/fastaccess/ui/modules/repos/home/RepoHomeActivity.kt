@@ -285,7 +285,9 @@ class RepoHomeActivity : AppCompatActivity() {
         disposables.add(
             RxHelper.getObservable(
                 svc().getRootContents(owner, name, branch).map { body ->
-                    val arr = JSONArray(body.string())
+                    // the REST converter wraps arrays into {"items": [...]}
+                    val text = body.string().trim()
+                    val arr = if (text.startsWith("[")) JSONArray(text) else JSONObject(text).getJSONArray("items")
                     val list = ArrayList<FileItem>()
                     for (i in 0 until arr.length()) {
                         val o = arr.getJSONObject(i)
