@@ -163,7 +163,7 @@ class ProfileHomeFragment : Fragment(R.layout.fragment_profile_home) {
                     }
                 }, {
                     it.printStackTrace()
-                    if (isAdded) showStatus("Couldn't load repositories")
+                    if (isAdded) showStatus("Couldn't load repositories\n" + (it.message ?: it.javaClass.simpleName))
                 })
         )
     }
