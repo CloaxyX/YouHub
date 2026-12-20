@@ -1,9 +1,9 @@
-# YouHub
+# 🫧 YouHub
 
-A modern GitHub client for Android with a clean Material 3 interface.
+Современный клиент GitHub для Android с лаконичным интерфейсом в стиле Material 3. 
 
-Licensed under GPL-3.0. Built on top of an open-source GitHub client codebase; see `LICENSE` and the file headers for the original copyright notices.
+Распространяется по лицензии GPL-3.0. Проект создан на основе кодовой базы другого GitHub-клиента с открытым исходным кодом; информацию об авторских правах первоначальных разработчиков можно найти в файле `LICENSE` и в заголовках исходных файлов. 
 
-## Build
+## Сборка 
 
-Push to this repository: GitHub Actions builds a debug APK (artifact `YouHub-debug-apk`).
+При отправке кода (push) в этот репозиторий GitHub Actions автоматически собирает отладочный APK-файл (артефакт `YouHub-debug-apk`).
